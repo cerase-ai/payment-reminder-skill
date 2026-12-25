@@ -1,6 +1,6 @@
 ---
 name: payment-reminder
-description: "Use when the person asks to chase unpaid or overdue invoices, to remind a customer of a payment, or for the list of customers who owe money. It reads the open customer invoices from the accounting connector, or from the file or list the person gives, and searches the person's mail for a customer's address the data lacks. It lists the invoices by customer with their due dates, amounts still owed and days late, and after the person chooses whom to remind writes one reminder per customer listing all their open invoices, in a tone that follows how late they are. Each reminder is created as a draft or sent only once the person approves that call; no amount, invoice or bank detail is invented."
+description: "Use when the person asks to chase unpaid or overdue invoices, to remind a customer of a payment, or for the list of customers who owe money. It reads the open customer invoices from the accounting connector, or from the file or list the person gives, and searches the person's mail for a customer's address the data lacks. It lists the invoices by customer with their due dates, amounts still owed and days late, and after the person chooses whom to remind writes one reminder per customer listing all their open invoices, in a tone that follows how late they are. Each reminder is created as a draft or, once the person approves that call, sent; no amount, invoice or bank detail is invented."
 ---
 
 # Payment reminder
@@ -39,7 +39,7 @@ One mail per customer, in the language they write in, by the rules of the `email
 
 Interest, penalties, a stop of supplies or legal action are written only when the person asks for them. Bank details go in only when the invoice data or the person gives them, copied exactly. An invoice partly paid is listed for the amount still owed.
 
-Then, as the person chooses, for each customer: a Gmail draft, `call_recipe("gmail.draft_email", {"to": ["<address>"], "subject": "<subject>", "body": "<the reminder>"})`, or the send, `call_recipe("gmail.send_email", {"to": ["<address>"], "subject": "<subject>", "body": "<the reminder>"})`. Each call waits for the person's approval, and that approval is their confirmation: do not also ask for it in the chat. Say in one line which reminders wait for approval.
+Then, as the person chooses, for each customer: a Gmail draft, `call_recipe("gmail.draft_email", {"to": ["<address>"], "subject": "<subject>", "body": "<the reminder>"})`, or the send, `call_recipe("gmail.send_email", {"to": ["<address>"], "subject": "<subject>", "body": "<the reminder>"})`. A draft is created at once; each send waits for the person's approval, and that approval is their confirmation: do not also ask for it in the chat. Say in one line which drafts are ready and which sends wait for approval.
 
 ## Hard rules
 
